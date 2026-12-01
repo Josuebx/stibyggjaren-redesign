@@ -1,0 +1,106 @@
+---
+import Base from '../layouts/Base.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { services } from '../data/site';
+---
+<Base current="tjenester" title="Tjenester – Stibyggjaren" description="13 fagområder innen naturstein: steinhus, grunnmurer, trapper, steinsetting, støttemurer, vegmurer, stier, steingarder, hvileplasser, broer, vannrenner og vedlikehold.">
+  <section class="page-hero">
+    <div class="wrap">
+      <nav class="crumbs fade-in" aria-label="Brødsmuler"><a href="/">Hjem</a><span>/</span><span>Tjenester</span></nav>
+      <div class="page-hero-grid">
+        <h1 class="h1">
+          <span class="split-line"><span>Tjenester</span></span>
+          <span class="split-line"><span><em class="serif-it">i naturstein</em></span></span>
+        </h1>
+        <div class="fade-in">
+          <p class="lead">Stibyggjaren AS har ekspertise innenfor en rekke fagområder innen bruk av naturstein. Vi restaurerer og nybygger et bredt spekter av steinbyggverk.</p>
+          <a href="/#kontakt" class="btn">Be om gratis befaring <span class="arr">→</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-tight" style="padding-top:0">
+    <div class="wrap">
+      <div class="overview-hint"><span>13 fagområder – dra eller bruk pilene</span><div class="ov-btns"><button class="ov-btn" data-ov="-1" aria-label="Forrige">←</button><button class="ov-btn" data-ov="1" aria-label="Neste">→</button></div></div>
+      <div class="overview" data-stagger data-overview>
+        {services.map((s) => (
+          <a href={`#${s.slug}`} class="ov">
+            <div class="frame zoom"><img src={s.img} alt="" loading="lazy" /></div>
+            <span class="ov-t"><span>{s.no}</span>{s.title}</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <div class="subnav" data-subnav>
+    <div class="wrap">
+      <nav class="subnav-track" aria-label="Fagområder">
+        {services.map((s) => <a href={`#${s.slug}`} data-spy={s.slug}><span>{s.no}</span>{s.title}</a>)}
+      </nav>
+    </div>
+  </div>
+
+  <div class="svc-blocks">
+    {services.map((s) => (
+      <section class="svc-block" id={s.slug} data-section={s.slug}>
+        <div class="wrap svc-block-grid">
+          <div class="svc-block-media">
+            <figure class="frame" data-reveal-img style="margin:0"><img src={s.img} alt={s.title} loading="lazy" data-parallax /></figure>
+          </div>
+          <div data-reveal>
+            <div class="svc-bignum">{s.no}</div>
+            <h2 class="h2">{s.title}</h2>
+            <p class="lead">{s.text}</p>
+            {s.examples.length > 0 && (
+              <>
+                <p class="eyebrow">Eksempler fra prosjekter</p>
+                <div class="examples">
+                  {s.examples.map((e) => (
+                    <figure class="ex" style="margin:0">
+                      <div class="frame zoom"><img src={e.img} alt={e.title} loading="lazy" /></div>
+                      <figcaption class="ex-t">{e.title}{e.place && <span class="ex-p">{e.place}</span>}</figcaption>
+                    </figure>
+                  ))}
+                </div>
+              </>
+            )}
+            <div class="svc-actions">
+              <a href="/#kontakt" class="btn btn-sm">Forespør {s.title.split(' /')[0].toLowerCase()} <span class="arr">→</span></a>
+            </div>
+          </div>
+        </div>
+      </section>
+    ))}
+  </div>
+
+  <CtaBand />
+
+  <script>
+    // Scroll-spy for sub navigation
+    const links = document.querySelectorAll<HTMLAnchorElement>('[data-spy]');
+    const track = document.querySelector<HTMLElement>('.subnav-track')!;
+    const map = new Map([...links].map((l) => [l.dataset.spy, l]));
+    const spy = new IntersectionObserver((entries) => {
+      entries.forEach((en) => {
+        if (!en.isIntersecting) return;
+        const id = (en.target as HTMLElement).dataset.section;
+        links.forEach((l) => l.classList.remove('on'));
+        const a = map.get(id);
+        if (a) { a.classList.add('on'); track.scrollTo({ left: a.offsetLeft - track.clientWidth / 2 + a.clientWidth / 2, behavior: 'smooth' }); }
+      });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    document.querySelectorAll('[data-section]').forEach((s) => spy.observe(s));
+
+    // Overview strip: arrows + drag to scroll
+    const ov = document.querySelector<HTMLElement>('[data-overview]')!;
+    document.querySelectorAll<HTMLButtonElement>('[data-ov]').forEach((b) => b.addEventListener('click', () => ov.scrollBy({ left: Number(b.dataset.ov) * ov.clientWidth * 0.8, behavior: 'smooth' })));
+    let down = false, sx = 0, sl = 0, moved = false;
+    ov.addEventListener('pointerdown', (e) => { if (e.pointerType !== 'mouse') return; down = true; moved = false; sx = e.clientX; sl = ov.scrollLeft; ov.classList.add('dragging'); });
+    window.addEventListener('pointermove', (e) => { if (!down) return; const dx = e.clientX - sx; if (Math.abs(dx) > 4) moved = true; ov.scrollLeft = sl - dx; });
+    window.addEventListener('pointerup', () => { down = false; ov.classList.remove('dragging'); });
+    ov.addEventListener('click', (e) => { if (moved) { e.preventDefault(); moved = false; } }, true);
+    ov.querySelectorAll('img').forEach((i) => i.setAttribute('draggable', 'false'));
+  </script>
+</Base>

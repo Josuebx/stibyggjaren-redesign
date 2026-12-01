@@ -1,0 +1,92 @@
+---
+import { services, omOssSub } from '../data/site';
+const { current = 'home' } = Astro.props;
+---
+<header class="site-header" data-header>
+  <div class="header-inner wrap">
+    <a href="/" class="brand" aria-label="Stibyggjaren – til forsiden">
+      <img src="/img/sherpa-mark.webp" alt="" width="40" height="80" class="brand-mark" />
+      <span class="brand-word">STIBYGGJAREN</span>
+    </a>
+
+    <nav class="main-nav" aria-label="Hovedmeny">
+      <ul class="nav-list">
+        <li><a href="/" class:list={['nav-link', { active: current === 'home' }]}>Hjem</a></li>
+
+        <li class="has-menu" data-menu>
+          <a href="/tjenester" class:list={['nav-link', { active: current === 'tjenester' }]} aria-haspopup="true" aria-expanded="false">
+            Tjenester <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" /></svg>
+          </a>
+          <div class="mega" role="menu">
+            <div class="mega-inner">
+              <div class="mega-intro">
+                <p class="eyebrow">Tjenester</p>
+                <p class="mega-title">Alt innen naturstein – nybygg og restaurering.</p>
+                <a href="/tjenester" class="text-link">Se alle tjenester <span class="arr">→</span></a>
+              </div>
+              <ul class="mega-list">
+                {services.map((s) => (
+                  <li>
+                    <a href={`/tjenester#${s.slug}`} data-preview={s.img} role="menuitem">
+                      <span class="mega-no">{s.no}</span>
+                      <span class="mega-name">{s.title}</span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+              <figure class="mega-preview" aria-hidden="true">
+                <img src={services[0].img} alt="" data-preview-img loading="lazy" />
+              </figure>
+            </div>
+          </div>
+        </li>
+
+        <li class="has-menu small" data-menu>
+          <a href="/om-oss" class:list={['nav-link', { active: current === 'om-oss' }]} aria-haspopup="true" aria-expanded="false">
+            Om oss <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" /></svg>
+          </a>
+          <div class="dropdown" role="menu">
+            <ul>
+              {omOssSub.map((o) => (
+                <li><a href={o.href} role="menuitem">{o.label}<span class="arr">→</span></a></li>
+              ))}
+            </ul>
+          </div>
+        </li>
+
+        <li><a class="nav-link" aria-disabled="true">Prosjekter</a></li>
+        <li><a class="nav-link" aria-disabled="true">Restaurering</a></li>
+        <li><a class="nav-link" aria-disabled="true">Kontakt</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <a href="tel:+4792801937" class="header-phone"><span class="dot"></span>928 01 937</a>
+      <a href={current === 'home' ? '#kontakt' : '/#kontakt'} class="btn btn-primary btn-sm">Gratis befaring</a>
+      <button class="burger" aria-label="Åpne meny" aria-expanded="false" data-burger><span></span><span></span></button>
+    </div>
+  </div>
+
+  <div class="mobile-panel" data-mobile>
+    <nav class="wrap" aria-label="Mobilmeny">
+      <ul class="m-list">
+        <li><a href="/" class="m-link">Hjem</a></li>
+        <li class="m-group">
+          <div class="m-row"><a href="/tjenester" class="m-link">Tjenester</a><button class="m-toggle" aria-label="Vis undermeny" aria-expanded="false">+</button></div>
+          <ul class="m-sub">{services.map((s) => <li><a href={`/tjenester#${s.slug}`}><span>{s.no}</span>{s.title}</a></li>)}</ul>
+        </li>
+        <li class="m-group">
+          <div class="m-row"><a href="/om-oss" class="m-link">Om oss</a><button class="m-toggle" aria-label="Vis undermeny" aria-expanded="false">+</button></div>
+          <ul class="m-sub">{omOssSub.map((o) => <li><a href={o.href}>{o.label}</a></li>)}</ul>
+        </li>
+        <li><a class="m-link" aria-disabled="true">Prosjekter</a></li>
+        <li><a class="m-link" aria-disabled="true">Restaurering</a></li>
+        <li><a class="m-link" aria-disabled="true">Kontakt</a></li>
+      </ul>
+      <div class="m-foot">
+        <a href="tel:+4792801937">928 01 937</a>
+        <a href="mailto:stig@stibyggjaren.no">stig@stibyggjaren.no</a>
+      </div>
+    </nav>
+  </div>
+</header>

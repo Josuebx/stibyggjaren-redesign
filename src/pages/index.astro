@@ -1,0 +1,338 @@
+---
+import Base from '../layouts/Base.astro';
+import { services, contact } from '../data/site';
+const marquee = services.map((s) => s.title);
+const faqs = [
+  { q: 'Hvilke type prosjekter kan dere utføre?', a: 'Vi gjør alt innen restaurering og nybygg av steinarbeider: steinhus, grunnmurer, trapper, murer, stier, broer, vannrenner og mer. Kontakt oss for en samtale om ditt prosjekt!' },
+  { q: 'Hvilke geografiske områder arbeider dere i?', a: 'Vi arbeider over hele Norge, og har også utført prosjekter i Sverige og på Færøyene.' },
+  { q: 'Kan dere utføre både små og store oppdrag?', a: 'Ja. Vi tar både mindre oppdrag og store, krevende restaureringsprosjekter, og tilpasser bemanningen etter jobben.' },
+  { q: 'Tilbyr dere vedlikeholdsavtaler?', a: 'Ja. Vi hjelper deg med vedlikehold av stier og murer, slik at de holder seg trygge og fine over tid.' },
+  { q: 'Hvordan kan jeg bestille en tjeneste?', a: 'Send oss en forespørsel via skjemaet under, eller ring prosjektleder Stig Tvedt på 928 01 937. Vi tar en uforpliktende prat og avtaler gjerne en gratis befaring.' },
+  { q: 'Hvem er sherpaene?', a: 'Sherpaene er et fjellfolk fra Khunde i Himalaya, 3800 m.o.h. Der er stein hovedbyggematerialet, og tradisjonshåndverket lever videre. Mange av dem har arbeidet flere sesonger i Norge.' },
+];
+---
+<Base current="home">
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-grid">
+        <div>
+          <p class="eyebrow fade-in">Nybygg og restaurering i naturstein</p>
+          <h1 class="h1">
+            <span class="split-line"><span>Alt innen</span></span>
+            <span class="split-line"><span><em class="serif-it">stein</em>arbeider</span></span>
+          </h1>
+        </div>
+        <div class="hero-side fade-in">
+          <p class="lead">Fra kongeveier og stølsstier til steinhus og broer. Vi bygger nytt i stein, og restaurerer historiske steinbyggverk slik de ble bygget den gang.</p>
+          <div class="btn-row">
+            <a href="#kontakt" class="btn">Kontakt oss <span class="arr">→</span></a>
+            <a href="/tjenester" class="btn btn-outline">Våre tjenester</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-media" data-grow>
+      <div class="frame">
+        <img src="/img/hero.webp" alt="Tørrmurt steinhus med helletak høyt over en fjord" width="1920" height="1274" fetchpriority="high" />
+      </div>
+      <div class="wrap hero-meta"><span>Tørrmurt steinhus med helletak – bygget for å stå i generasjoner</span><span>Skjolden · Hele Norge</span></div>
+    </div>
+    <div class="wrap">
+      <div class="stats" data-stagger>
+        <div class="stat"><div class="stat-num"><span data-count="46">46</span><small>år</small></div><p>med restaurering og tradisjonshåndverk</p></div>
+        <div class="stat"><div class="stat-num"><small>ca.</small><span data-count="35">35</span></div><p>ansatte i sommersesongen</p></div>
+        <div class="stat"><div class="stat-num"><span data-count="13">13</span></div><p>fagområder innen naturstein</p></div>
+        <div class="stat"><div class="stat-num"><span>2012</span></div><p>Første mottaker av Riksantikvarens kulturminnepris</p></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="marquee section-tight" aria-hidden="true" style="padding-block:22px;margin-top:clamp(60px,8vw,110px)">
+    <div class="marquee-track">
+      {[...marquee, ...marquee].map((m) => <span>{m}</span>)}
+    </div>
+  </div>
+
+  <!-- HVA GJØR VI -->
+  <section class="section">
+    <div class="wrap intro-grid">
+      <div data-reveal>
+        <p class="eyebrow">Hva gjør vi?</p>
+        <h2 class="h2">Vi bygger nytt – og tar vare på det som står.</h2>
+        <div class="intro-cards" data-stagger>
+          <article class="icard">
+            <span class="no">01</span>
+            <h3 class="h3">Nybygg i stein</h3>
+            <p>Vi kan hjelpe deg med alt av nybygg i stein, fra trapper og murer i hagen til hvileplasser, broer og steinhus.</p>
+          </article>
+          <article class="icard">
+            <span class="no">02</span>
+            <h3 class="h3">Restaurering</h3>
+            <p>Vi er eksperter på korrekt restaurering av historiske steinbyggverk som murer, steinhus, kongeveier, postveier og broer.</p>
+          </article>
+        </div>
+        <p style="margin-top:30px"><a href="#kontakt" class="text-link">Kontakt oss for en samtale om ditt prosjekt <span class="arr">→</span></a></p>
+      </div>
+      <div class="intro-media">
+        <figure class="frame" data-reveal-img style="margin:0"><img src="/img/ormelid.webp" alt="Utbedret steinstove på Ormelid i Luster" loading="lazy" /></figure>
+        <figure class="frame" data-reveal-img style="margin:0;transition-delay:.15s"><img src="/img/munketrappene.webp" alt="Steintrapp på gammel ferdselssti" loading="lazy" /></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- TJENESTER -->
+  <section class="section bg-cream-2" id="tjenester">
+    <div class="wrap">
+      <div class="section-head" data-reveal>
+        <div>
+          <p class="eyebrow">Tjenester</p>
+          <h2 class="h2">Ekspertise innen en rekke fagområder i naturstein.</h2>
+        </div>
+        <p class="lead">Vi restaurerer og nybygger et bredt spekter av steinbyggverk. Velg et fagområde for å se eksempler fra prosjekter vi har utført.</p>
+      </div>
+      <div class="svc">
+        <ul class="svc-list" data-svc-list>
+          {services.map((s, i) => (
+            <li>
+              <a href={`/tjenester#${s.slug}`} data-svc={i} class:list={[{ 'is-active': i === 0 }]}>
+                <span class="svc-no">{s.no}</span>
+                <img class="svc-thumb" src={s.img} alt="" loading="lazy" />
+                <span class="svc-title">{s.title}<span class="svc-short">{s.short}</span></span>
+                <span class="svc-arrow" aria-hidden="true">→</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+        <div class="svc-stage" aria-hidden="true">
+          <div class="frame">
+            {services.map((s, i) => <img src={s.img} alt="" class:list={[{ on: i === 0 }]} loading={i < 2 ? 'eager' : 'lazy'} data-stage={i} />)}
+          </div>
+          <div class="svc-stage-cap"><strong data-stage-title>{services[0].title}</strong><span data-stage-no>{services[0].no} / 13</span></div>
+        </div>
+      </div>
+      <div style="margin-top:44px" data-reveal><a href="/tjenester" class="btn">Se alle tjenester <span class="arr">→</span></a></div>
+    </div>
+  </section>
+
+  <!-- SHERPA -->
+  <section class="section sherpa" data-grow>
+    <div class="wrap sherpa-grid">
+      <div class="sherpa-figure">
+        <span class="sherpa-alt" aria-hidden="true">3800<br />m.o.h.</span>
+        <img src="/img/sherpa-mark.webp" alt="Sherpa som bærer en stor stein på ryggen" width="700" height="1410" loading="lazy" />
+      </div>
+      <div data-reveal>
+        <p class="eyebrow light">Våre steineksperter</p>
+        <h2 class="h2">Sherpaer fra Nepal – et fjellfolk som leser steinen.</h2>
+        <p class="lead" style="margin-top:24px">Sherpaene kommer fra Khunde i Himalaya, der stein er det viktigste byggematerialet. De vet hvordan steinen skal plasseres og tilhogges, og har ofte smarte løsninger på utfordringene som oppstår.</p>
+        <ul class="sherpa-facts">
+          <li><strong>Håndverktøy</strong>Slegge, meisel, hammer og spett</li>
+          <li><strong>Egen smed</strong>som kvesser og herder meislene</li>
+          <li><strong>Mange sesonger</strong>i Norge, med forståelse for norsk kulturminneforvaltning</li>
+        </ul>
+        <a href="/om-oss#sherpaer" class="btn btn-light">Møt sherpaene <span class="arr">→</span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- KOMPETANSE -->
+  <section class="section bg-cream-2">
+    <div class="wrap">
+      <div class="section-head" data-reveal>
+        <div>
+          <p class="eyebrow">Vår kompetanse</p>
+          <h2 class="h2">To like viktige pilarer.</h2>
+        </div>
+        <p class="lead">Kombinasjonen gjør at vi kan påta oss svært krevende restaureringsprosjekter – og bygge det meste nytt i naturstein.</p>
+      </div>
+      <div class="pillars" data-stagger>
+        <article class="pillar">
+          <span class="pillar-no">I</span>
+          <h3 class="h3">Steinfaglig og teknisk kompetanse</h3>
+          <p>Det praktiske ved steinarbeid som tradisjonshåndverk. Sherpaene i det daglige, og en norsk stab med geolog, byggingeniør og bygningskyndig fagperson med tømrerbakgrunn.</p>
+        </article>
+        <article class="pillar">
+          <span class="pillar-no">II</span>
+          <h3 class="h3">Kulturhistorisk kompetanse</h3>
+          <p>Forståelse for historiske byggemåter i ulike tidsepoker. Steinen hentes lokalt når det kreves, og byggingen skjer i samsvar med den opprinnelige byggestilen.</p>
+        </article>
+      </div>
+      <div class="award">
+        <figure class="frame zoom" data-reveal-img style="margin:0"><img src="/img/kulturminnepris.webp" alt="Utdeling av Riksantikvarens kulturminnepris" loading="lazy" /></figure>
+        <div data-reveal>
+          <blockquote>«I alle restaureringsarbeider kjenner vi på et ektefølt og personlig ansvar for å ivareta kulturminnet for framtidige generasjoner.»</blockquote>
+          <div class="award-meta"><span class="year">2012</span><span>Geirr N. Vetti – første mottaker av Riksantikvarens kulturminnepris</span></div>
+          <p style="margin-top:26px"><a href="/om-oss#kulturminner" class="text-link">Les om samarbeidet med kulturminne-forvaltere <span class="arr">→</span></a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VEDLIKEHOLD -->
+  <section class="section">
+    <div class="wrap maint">
+      <div class="maint-media">
+        <figure class="frame" data-reveal-img style="margin:0"><img src="/img/sti-slitasje.webp" alt="Utbedring av sti med slitasjeskade" loading="lazy" /></figure>
+        <figure class="frame" data-reveal-img style="margin:0;transition-delay:.15s"><img src="/img/tj-stottemurer.webp" alt="Tørrmurt støttemur langs vei" loading="lazy" /></figure>
+      </div>
+      <div data-reveal>
+        <p class="eyebrow">Vedlikehold</p>
+        <h2 class="h2">Har stien blitt 10 meter i bredden – eller trenger støttemuren selv støtte?</h2>
+        <ul class="check">
+          <li>Vi gir stien nytt liv, og stopper slitasjen før den sprer seg.</li>
+          <li>Vi gjør støttemuren trygg igjen.</li>
+          <li>Vedlikeholdsavtaler for stier, murer og trapper.</li>
+        </ul>
+        <a href="#kontakt" class="btn">Uforpliktende samtale <span class="arr">→</span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROSESS -->
+  <section class="section bg-cream-2">
+    <div class="wrap">
+      <div class="section-head" data-reveal>
+        <div>
+          <p class="eyebrow">Slik jobber vi</p>
+          <h2 class="h2">God dialog fra første prat til siste stein.</h2>
+        </div>
+        <p class="lead">Vi legger stor vekt på å forstå hva oppdragsgiver ønsker, og bidrar gjerne med råd underveis.</p>
+      </div>
+      <div class="process" data-reveal>
+        <span class="process-line" aria-hidden="true"></span>
+        <div class="step"><div class="step-dot">1</div><h3>Ta kontakt</h3><p>Fortell oss litt om deg selv og prosjektet – via skjema, telefon eller e-post.</p></div>
+        <div class="step"><div class="step-dot">2</div><h3>Gratis befaring</h3><p>Vi diskuterer gjerne muligheten for å komme på befaring og se på stedet.</p></div>
+        <div class="step"><div class="step-dot">3</div><h3>Løsning og plan</h3><p>I samspill med deg finner vi løsninger som gir et enda bedre resultat.</p></div>
+        <div class="step"><div class="step-dot">4</div><h3>Utførelse</h3><p>Arbeidsledere følger opp og holder hyppig dialog, så arbeidet blir korrekt.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAGARTIKLER -->
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head" data-reveal>
+        <div>
+          <p class="eyebrow">Fagartikler</p>
+          <h2 class="h2">Om bruk av naturstein.</h2>
+        </div>
+        <p class="lead">Granitt, gneis, skifer og kleberstein har formet det norske landskapet og bygningsarven. Vedlikehold og restaurering krever tradisjonelle metoder.</p>
+      </div>
+      <div class="articles" data-stagger>
+        <a class="art" aria-label="Restaurering av kulturminner i stein">
+          <div class="frame zoom"><img src="/img/artikkel-1.webp" alt="Steinhus i fjellet" loading="lazy" /></div>
+          <p class="art-meta">Skrevet av Vegard Vetti</p>
+          <h3>Restaurering av kulturminner i stein</h3>
+          <p>Norske kulturminner bygget av naturstein representerer en vesentlig del av bygningsarven.</p>
+        </a>
+        <a class="art" aria-label="Ord og uttrykk innen natursteinsmuring">
+          <div class="frame zoom"><img src="/img/kongeveien.webp" alt="Kongeveien i Lærdal" loading="lazy" /></div>
+          <p class="art-meta">Skrevet av Vegard Vetti</p>
+          <h3>Ord og uttrykk innen natursteinsmuring</h3>
+          <p>Det kan være nyttig å kjenne til noen av begrepene som brukes innen faget.</p>
+        </a>
+        <div class="art art-soon">
+          <div class="frame"><span>Kommer</span></div>
+          <p class="art-meta">Fagartikkel nr. 3</p>
+          <h3>Bruk av slegge, meisel og spett, og annen håndredskap</h3>
+          <p>Om verktøyene og teknikkene bak tradisjonshåndverket.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section bg-cream-2">
+    <div class="wrap faq-grid">
+      <div data-reveal>
+        <p class="eyebrow">Ofte stilte spørsmål</p>
+        <h2 class="h2">Lurer du på noe?</h2>
+        <p class="lead" style="margin-top:22px">Finner du ikke svaret her, ring oss på <a href="tel:+4792801937" class="text-link">928 01 937</a>.</p>
+      </div>
+      <div class="faq-list" data-reveal>
+        {faqs.map((f, i) => (
+          <details class="faq-item" open={i === 0} class:list={[{ 'is-open': i === 0 }]}>
+            <summary>{f.q}<span class="faq-ico" aria-hidden="true"></span></summary>
+            <div class="faq-body"><p>{f.a}</p></div>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- KONTAKT -->
+  <section class="section contact" id="kontakt">
+    <div class="wrap contact-grid">
+      <div data-reveal>
+        <p class="eyebrow light">Kontakt</p>
+        <h2 class="h2">Vi hører gjerne fra deg!</h2>
+        <p class="lead" style="margin-top:22px">Send oss litt info om deg selv og ditt prosjekt, så kontakter vi deg. Eller ta direkte kontakt:</p>
+        <div class="people">
+          <div class="person">
+            <p class="role">Prosjektleder / arbeidsleder</p>
+            <p class="name">{contact.pm}</p>
+            <a href={contact.phoneHref}>Mobil: {contact.phone}</a>
+            <a href={`mailto:${contact.email}`}>{contact.email}</a>
+          </div>
+          <div class="person">
+            <p class="role">Daglig leder</p>
+            <p class="name">{contact.ceo}</p>
+            <a href={`mailto:${contact.ceoEmail}`}>{contact.ceoEmail}</a>
+          </div>
+        </div>
+        <p class="address">{contact.company} · Org.nr: {contact.org}<br />{contact.street}, {contact.city}</p>
+      </div>
+      <form class="form" data-form data-reveal novalidate>
+        <h3 class="h3">Kontaktskjema</h3>
+        <p>Felt merket * må fylles ut.</p>
+        <div class="fields">
+          <div class="field"><input id="f1" name="fornavn" placeholder=" " autocomplete="given-name" /><label for="f1">Fornavn</label></div>
+          <div class="field"><input id="f2" name="etternavn" placeholder=" " autocomplete="family-name" /><label for="f2">Etternavn</label></div>
+          <div class="field"><input id="f3" name="epost" type="email" required placeholder=" " autocomplete="email" /><label for="f3">E-post *</label></div>
+          <div class="field"><input id="f4" name="telefon" type="tel" placeholder=" " autocomplete="tel" /><label for="f4">Telefon</label></div>
+          <div class="field full"><input id="f5" name="adresse" placeholder=" " autocomplete="street-address" /><label for="f5">Adresse (der prosjektet er)</label></div>
+        </div>
+        <div class="chips" role="group" aria-label="Tema">
+          <span class="chips-label">Tema – velg det som passer</span>
+          {['Steinhus', 'Grunnmur', 'Trapp', 'Mur', 'Sti', 'Bro', 'Vedlikehold', 'Annet'].map((t) => (
+            <label class="chip"><input type="checkbox" name="tema" value={t} /><span>{t}</span></label>
+          ))}
+        </div>
+        <div class="fields">
+          <div class="field full"><textarea id="f6" name="prosjekt" placeholder=" "></textarea><label for="f6">Litt om prosjektet (f.eks. størrelse)</label></div>
+        </div>
+        <div class="form-foot">
+          <small>Vi svarer vanligvis innen to virkedager.</small>
+          <button type="submit" class="btn">Send forespørsel <span class="arr">→</span></button>
+        </div>
+        <p class="form-ok" role="status">Takk! Dette er en demo av skjemaet – i den ferdige løsningen sendes forespørselen direkte til Stibyggjaren.</p>
+      </form>
+    </div>
+  </section>
+
+  <script>
+    // Services hover → stage image swap
+    const links = document.querySelectorAll<HTMLAnchorElement>('[data-svc]');
+    const imgs = document.querySelectorAll<HTMLImageElement>('[data-stage]');
+    const title = document.querySelector('[data-stage-title]');
+    const no = document.querySelector('[data-stage-no]');
+    const names = [...links].map((l) => l.querySelector('.svc-title')!.childNodes[0].textContent);
+    const activate = (i: number) => {
+      links.forEach((l, j) => l.classList.toggle('is-active', i === j));
+      imgs.forEach((im, j) => im.classList.toggle('on', i === j));
+      if (title) title.textContent = names[i];
+      if (no) no.textContent = `${String(i + 1).padStart(2, '0')} / 13`;
+    };
+    links.forEach((l, i) => { l.addEventListener('mouseenter', () => activate(i)); l.addEventListener('focus', () => activate(i)); });
+
+    // Demo form
+    const form = document.querySelector<HTMLFormElement>('[data-form]');
+    form?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const email = form.querySelector<HTMLInputElement>('#f3')!;
+      if (!email.value || !email.checkValidity()) { email.focus(); email.closest('.field')!.animate([{ transform: 'translateX(0)' }, { transform: 'translateX(-6px)' }, { transform: 'translateX(6px)' }, { transform: 'translateX(0)' }], { duration: 320 }); return; }
+      form.classList.add('sent');
+    });
+  </script>
+</Base>

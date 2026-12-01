@@ -1,0 +1,41 @@
+---
+import { contact, services, omOssSub } from '../data/site';
+---
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <img src="/img/sherpa-mark.webp" alt="" width="54" height="108" loading="lazy" />
+        <p>Restaurering og nybygg i naturstein – over hele Norge, med prosjekter også i Sverige og på Færøyene.</p>
+      </div>
+      <div class="footer-col">
+        <p class="footer-h">Tjenester</p>
+        <ul>{services.slice(0, 7).map((s) => <li><a href={`/tjenester#${s.slug}`}>{s.title}</a></li>)}
+          <li><a href="/tjenester" class="more">Alle tjenester →</a></li></ul>
+      </div>
+      <div class="footer-col">
+        <p class="footer-h">Om oss</p>
+        <ul>{omOssSub.map((o) => <li><a href={o.href}>{o.label}</a></li>)}</ul>
+      </div>
+      <div class="footer-col">
+        <p class="footer-h">Kontakt</p>
+        <ul class="plain">
+          <li>{contact.company}</li>
+          <li>{contact.street}, {contact.city}</li>
+          <li>Org.nr: {contact.org}</li>
+          <li><a href={contact.phoneHref}>Mobil: {contact.phone}</a></li>
+          <li><a href={`mailto:${contact.email}`}>{contact.email}</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-badges">
+      <img src="/img/virke.webp" alt="Medlem av Virke" loading="lazy" />
+      <img src="/img/achilles.webp" alt="Achilles StartBANK – kvalifisert" loading="lazy" />
+    </div>
+    <svg class="footer-word" viewBox="0 0 1000 118" aria-hidden="true" preserveAspectRatio="xMidYMid meet"><text x="0" y="104" textLength="1000" lengthAdjust="spacingAndGlyphs">STIBYGGJAREN</text></svg>
+    <div class="footer-bottom">
+      <span>© {new Date().getFullYear()} Stibyggjaren AS</span>
+      <span>Tradisjonshåndverk i naturstein</span>
+    </div>
+  </div>
+</footer>

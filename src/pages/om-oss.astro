@@ -1,0 +1,131 @@
+---
+import Base from '../layouts/Base.astro';
+import CtaBand from '../components/CtaBand.astro';
+---
+<Base current="om-oss" title="Om oss – Stibyggjaren" description="Stibyggjaren AS: 46 år med restaurering, sherpaer fra Nepal som steineksperter, og kulturhistorisk kompetanse anerkjent med Riksantikvarens kulturminnepris.">
+  <section class="page-hero">
+    <div class="wrap">
+      <nav class="crumbs fade-in" aria-label="Brødsmuler"><a href="/">Hjem</a><span>/</span><span>Om oss</span></nav>
+      <div class="page-hero-grid">
+        <div>
+          <p class="eyebrow fade-in">Hele historien</p>
+          <h1 class="h1">
+            <span class="split-line"><span>Et kall mer</span></span>
+            <span class="split-line"><span>enn <em class="serif-it">en jobb</em></span></span>
+          </h1>
+        </div>
+        <div class="fade-in">
+          <p class="lead">Bedriften har eksistert i 46 år, og drev de første årene med restaurering av gamle hus og møbler. De siste 15 årene har vi spesialisert oss på restaurering av gamle veier og stier, samt gråsteinsmuring.</p>
+          <nav class="anchor-nav" aria-label="På denne siden">
+            <a href="#sherpaer">Sherpaene</a><a href="#kompetanse">Kompetanse</a><a href="#kulturminner">Kulturminner</a><a href="#historie">Historie</a>
+          </nav>
+        </div>
+      </div>
+    </div>
+    <div class="wrap pano">
+      <figure class="frame" data-reveal-img style="margin:0"><img src="/img/sti-panorama.webp" alt="Steinsatt sti gjennom skogen" loading="eager" data-parallax /></figure>
+    </div>
+  </section>
+
+  <!-- SHERPAER -->
+  <section class="section sherpa" id="sherpaer">
+    <div class="wrap">
+      <div class="story-grid">
+        <div data-reveal>
+          <p class="eyebrow light">Våre sherpaer fra Nepal – steineksperter</p>
+          <h2 class="h2">Fjellfolk fra Khunde, 3800 m.o.h.</h2>
+          <p class="lead" style="margin-top:24px">Sherpaene kommer fra Khunde, en landsby uten vei i Himalaya, ikke langt fra Mount Everest. I Sagarmatha nasjonalpark er det begrenset hvor mye trær som kan felles, så stein er hovedbyggematerialet. Sherpaene bygger hus, steinmurer og trappede stier – og holder slik tradisjonshåndverket levende.</p>
+          <p style="color:rgba(255,248,241,.8)">Mange sherpaer har tradisjonelt tjent ekstra på farlige Everest-ekspedisjoner. Hos oss arbeider de i stedet med stein i Norge om sommeren, med lønn over norsk tariff. Et landsbyråd, der kvinnene har stor innflytelse, bestemmer hvordan pengene fordeles.</p>
+          <div class="tools"><span>Slegge</span><span>Hammer</span><span>Meisel</span><span>Spett</span><span>Hakke</span><span>Kjettingtalje</span></div>
+        </div>
+        <div class="story-media">
+          <figure class="frame" data-reveal-img style="margin:0"><img src="/img/everest.webp" alt="Fjellandskap i Himalaya" loading="lazy" /></figure>
+        </div>
+      </div>
+      <div class="pano">
+        <figure class="frame" data-reveal-img style="margin:0"><img src="/img/khunde.webp" alt="Vinter i landsbyen Khunde, der mange av sherpaene bor" loading="lazy" /></figure>
+        <p class="caption" style="color:rgba(255,248,241,.7)"><span>Vinter i landsbyen Khunde, der mange av sherpaene bor.</span><span>Himalaya, Nepal</span></p>
+      </div>
+      <div class="story-grid" style="margin-top:clamp(60px,8vw,110px)">
+        <div class="story-media" style="display:flex;justify-content:center">
+          <img src="/img/sherpa-mark.webp" alt="Sherpa som bærer stein" loading="lazy" style="width:min(100%,300px)" />
+        </div>
+        <div data-reveal>
+          <p class="quote" style="color:var(--cream)">De «leser» steinens egenskaper og vet hvordan den kan tilhogges.</p>
+          <p style="margin-top:24px;color:rgba(255,248,241,.8)">Hver gruppe har sin egen smed som kvesser og herder meislene. Sherpaene har unik kompetanse på å flytte stor stein med manuelle teknikker, og planlegger hver tilpasning – som forband i tørrmurer – før steinen legges. En stor andel har arbeidet mange sesonger i Norge, og forstår hvordan kulturminneforvaltningen ønsker at restaurering skal foregå.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- KOMPETANSE -->
+  <section class="section" id="kompetanse">
+    <div class="wrap">
+      <div class="section-head" data-reveal>
+        <div>
+          <p class="eyebrow">Vår kompetanse på steinbyggverk</p>
+          <h2 class="h2">Unik i Norge – fordi den hviler på to pilarer.</h2>
+        </div>
+        <p class="lead">Steinfaglig og teknisk kompetanse, og kulturhistorisk kompetanse. Kombinasjonen gjør at vi kan påta oss svært krevende restaureringsprosjekter, men også bygge det meste nytt i naturstein.</p>
+      </div>
+      <p class="eyebrow">Den norske staben</p>
+      <div class="team" data-stagger>
+        <article class="team-card"><span class="ico">G</span><h3>Egen geolog</h3><p>Vurderer alle sider ved kvaliteten på stein og byggegrunn.</p></article>
+        <article class="team-card"><span class="ico">B</span><h3>Byggingeniør</h3><p>Kjenner Byggteknisk forskrift (TEK 17) og prosedyrer for byggemelding.</p></article>
+        <article class="team-card"><span class="ico">T</span><h3>Tømrerbakgrunn</h3><p>Bygningskyndig fagperson som vurderer samspillet mellom tre og stein.</p></article>
+        <article class="team-card"><span class="ico">A</span><h3>Arbeidsledere</h3><p>Kommuniserer med oppdragsgiver og tilrettelegger for sherpaene.</p></article>
+      </div>
+      <div class="story-grid rev" style="margin-top:clamp(70px,9vw,130px)">
+        <div class="story-media">
+          <figure class="frame zoom" data-reveal-img style="margin:0"><img src="/img/ormeli-stove.webp" alt="Steinstove på Ormeli høgdegard i Luster" loading="lazy" /></figure>
+          <p class="caption"><span>Steinstove – Ormeli høgdegard</span><span>Luster, Sogn</span></p>
+        </div>
+        <div data-reveal>
+          <p class="eyebrow">Dialog med oppdragsgiver</p>
+          <h2 class="h2">Vi lytter før vi legger første stein.</h2>
+          <p class="lead" style="margin-top:22px">Restaureringsarbeider har ofte sterke føringer: krav til arbeidsteknikker, at ny stein hentes lokalt, og at byggingen skjer historisk korrekt i samsvar med den opprinnelige byggestilen.</p>
+          <p class="muted">Ved hyppig dialog underveis sikrer vi at arbeidet blir korrekt. Er kulturminnet fredet, er vi særlig aktpågivende. Har steinen ikke kunnet hentes lokalt, kjenner vi steinbrudd over hele landet og kvaliteten de leverer.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- KULTURMINNER -->
+  <section class="section bg-cream-2" id="kulturminner">
+    <div class="wrap">
+      <div class="story-grid">
+        <div data-reveal>
+          <p class="eyebrow">Samarbeid med kulturminne-forvaltere</p>
+          <h2 class="h2">Første mottaker av Riksantikvarens kulturminnepris.</h2>
+          <p class="lead" style="margin-top:22px">Prisen ble opprettet i 2012 for å markere 100-årsjubileet til Riksantikvaren. Grunnlegger og daglig leder Geirr N. Vetti fikk den for restaureringen av høydegårdene Fuglesteg og Ormeli – og for å ha brakt inn sherpaer som utfører tradisjonshåndverk i naturstein.</p>
+          <p class="muted">Med bakgrunn som møbelsnekker, rosemaler og treteknolog, og omfattende selvstudier i kulturhistorie, stilhistorie og tradisjonshåndverk, har han ivret for kulturarven i mer enn fire tiår.</p>
+        </div>
+        <div class="story-media wide">
+          <figure class="frame zoom" data-reveal-img style="margin:0"><img src="/img/kulturminnepris.webp" alt="Utdeling av Riksantikvarens kulturminnepris 2012" loading="lazy" /></figure>
+          <p class="caption"><span>Riksantikvarens kulturminnepris</span><span>2012</span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HISTORIE -->
+  <section class="section" id="historie">
+    <div class="wrap">
+      <div class="section-head" data-reveal>
+        <div>
+          <p class="eyebrow">Bedriftens historie</p>
+          <h2 class="h2">Fra gamle hus og møbler til kongeveier.</h2>
+        </div>
+        <p class="lead">I de første årene restaurerte vi trehus og tømmerhus, senere også steinhus, og etter hvert alle typer byggverk i stein.</p>
+      </div>
+      <ol class="timeline" data-stagger>
+        <li><span class="tl-year">1983</span><div class="tl-body"><h3>Forløperen startes</h3><p>Geirr N. Vetti starter forløperen til dagens bedrift, med restaurering av gamle hus og møbler.</p></div></li>
+        <li><span class="tl-year">Senere</span><div class="tl-body"><h3>Fra tømmer til stein</h3><p>Restaurering av trehus og tømmerhus, etter hvert også steinhus og andre byggverk i stein.</p></div></li>
+        <li><span class="tl-year">2012</span><div class="tl-body"><h3>Riksantikvarens kulturminnepris</h3><p>Første mottaker av prisen, for Fuglesteg og Ormeli og for sherpaenes tradisjonshåndverk.</p></div></li>
+        <li><span class="tl-year">I dag</span><div class="tl-body"><h3>Stier, veier og gråsteinsmuring</h3><p>Hundrevis av prosjekter de siste 15 årene, og ca. 35 ansatte i sommersesongen – over hele Norge, samt i Sverige og på Færøyene.</p></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <CtaBand title="Har du en sti som burde vært ordnet?" />
+</Base>

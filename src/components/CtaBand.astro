@@ -1,0 +1,15 @@
+---
+const { title = 'Har du tanker om et steinbyggverk som burde vært reparert eller nybygget?', text = 'Vi diskuterer gjerne muligheten for å komme på en gratis befaring. Kontakt oss i dag for en uforpliktende prat!', href = '/#kontakt' } = Astro.props;
+---
+<section class="cta-band">
+  <div class="wrap cta-inner" data-reveal>
+    <h2 class="h2">{title}</h2>
+    <div class="cta-side">
+      <p>{text}</p>
+      <div class="btn-row">
+        <a href={href} class="btn btn-light">Kontakt oss <span class="arr">→</span></a>
+        <a href="tel:+4792801937" class="btn btn-ghost-light">Ring 928 01 937</a>
+      </div>
+    </div>
+  </div>
+</section>
